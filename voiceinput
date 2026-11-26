@@ -1,0 +1,14 @@
+#!/bin/bash
+# Global launcher for macOS Streaming Dictation (voiceinput)
+# Resolves symlinks to find the true project directory from anywhere
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -h "$SOURCE" ]; do
+  DIR="$( cd -P "$( dirname "$SOURCE" )" >/dev/null 2>&1 && pwd )"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+WORKSPACE="$( cd -P "$( dirname "$SOURCE" )" >/dev/null 2>&1 && pwd )"
+
+export PYTHONPATH="$WORKSPACE:$PYTHONPATH"
+exec /opt/homebrew/bin/python3.12 -m streaming_dictation.main "$@"
